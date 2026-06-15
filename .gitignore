@@ -1,0 +1,9 @@
+# Per-user settings — keep local paths and source lists private.
+config/config.yaml
+
+# Python
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store

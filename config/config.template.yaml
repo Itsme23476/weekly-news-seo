@@ -1,0 +1,46 @@
+# weekly-news-seo configuration
+# Copy this file to config/config.yaml and fill in your own values.
+# config/config.yaml is git-ignored so your local paths stay private.
+
+# --- Niche -------------------------------------------------------------------
+# What your site is about. Drives story selection and the article angle.
+niche: "e.g. AI tooling for marketers"
+
+# --- News sources ------------------------------------------------------------
+# 3-10 trusted sources. RSS feed URLs are strongly preferred (the fetch script
+# reads these directly). Add non-RSS sources under `extra_sources` for manual
+# / web-search-based gathering.
+rss_feeds:
+  - "https://example.com/feed.xml"
+  - "https://another-source.com/rss"
+extra_sources:
+  - "Publication name without an RSS feed (gathered via web search)"
+
+# --- Website / repo ----------------------------------------------------------
+site:
+  base_url: "https://yoursite.com"        # used for canonical URLs + JSON-LD
+  repo_path: "/absolute/path/to/your/site-repo"
+  framework: "nextjs"                       # nextjs | astro | hugo | other
+  # Directory where news posts live, relative to repo_path.
+  content_dir: "content/news"
+  # Filename pattern for new posts. {date} = YYYY-MM-DD, {slug} = url slug.
+  filename_pattern: "{date}-{slug}.md"
+
+# --- Deploy ------------------------------------------------------------------
+deploy:
+  # "git_push" = commit + push to a branch Vercel auto-deploys.
+  # "command"  = run an explicit command instead.
+  method: "git_push"
+  branch: "main"                            # used when method = git_push
+  command: "vercel --prod"                  # used when method = command
+
+# --- Author (E-E-A-T: must be a real person) ---------------------------------
+author:
+  name: "Real Author Name"
+  bio: "One or two sentences. Real experience and credentials."
+  credentials: "e.g. 10 years in performance marketing; ex-Agency Lead"
+  url: "https://yoursite.com/about"         # author/about page (optional)
+
+# --- Volume guardrail --------------------------------------------------------
+# Keep this low. This is the scaled-content-abuse safeguard. Default 3, cap 5.
+articles_per_week: 3
