@@ -24,8 +24,11 @@ The three behaviors that get sites penalized, and how this skill avoids each:
 ## What to refuse (and what to offer instead)
 
 - **"Auto-publish on a schedule."** Decline. The human gate is what keeps the
-  workflow compliant. Offer: schedule the *gathering + drafting*, but keep the
-  approval + publish step manual.
+  workflow compliant. This skill is **manual / on-demand only** — it installs no
+  cron, scheduled task, GitHub Action, or background job, and it must not create
+  one. "Weekly" is a cadence the user chooses by running the skill themselves,
+  not an automated trigger. Don't offer to schedule any stage; the user starts
+  each run and approves each article.
 - **"Generate 30 articles this week."** Decline exceeding the cap. Offer: pick
   the 3–5 strongest stories and do them well.
 - **"Rewrite/spin this competitor's article."** Decline. That's both a copyright

@@ -211,6 +211,9 @@ automation is not.
 
 ## Hard limits (summary)
 
+- Manual / on-demand only. This skill installs no cron, scheduled task, GitHub
+  Action, or background job, and must not create one. "Weekly" is a cadence the
+  user runs by hand — never an automated trigger.
 - Never auto-publish. Human approval is required for every article.
 - Never exceed the weekly cap in config. Decline volume spikes.
 - Never reproduce source text or long quotes — synthesize and cite.
